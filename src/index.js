@@ -1,17 +1,40 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import './index.css';
-import App from './App';
-import reportWebVitals from './reportWebVitals';
+import { useEffect, useState } from "react";
+import ReactDOM from "react-dom/client";
+import toast, { Toaster } from "react-hot-toast";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import Notifications from "./Notifications";
+import Home from "./Home";
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
+import './input.css';
+
+function App() {
+  return (
+    <>
+      <Toaster position="top-right" />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/notifications" element={<Notifications />} />
+      </Routes>
+    </>
+  );
+}
+
+function AppInitializer() {
+  const [loading, setLoading] = useState(true);
+
+
+  return (
+    <BrowserRouter>
+        <App />
+    </BrowserRouter>
+  );
+}
+
+
+
+const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
+  < >
+    <AppInitializer />
+  </>
 );
-
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
-reportWebVitals();

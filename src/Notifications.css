@@ -1,0 +1,16 @@
+.notifications {
+  margin: 20px auto;
+  width: 400px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 15px;
+  background: #fdfdfd;
+}
+.notify-item {
+  padding: 10px;
+  margin: 5px 0;
+  border-bottom: 1px solid #eee;
+}
+.notify-item:hover {
+  background: #f0f8ff;
+}
